@@ -2,23 +2,12 @@
 
 A modern, secure, and beautiful authentication system built with **Next.js 14+** and **Supabase**. This project features both client-side and server-side authentication, Google OAuth, and a stunning UI with glassmorphism effects.
 
-## 📚 Documentation
-- [Google OAuth Setup Guide](./GOOGLE_AUTH_SETUP.md)
-- [Profile Completion Flow](./PROFILE_FLOW.md)
-- [Quick Setup Reference](./QUICK_GOOGLE_SETUP.md)
-
-![Next.js](https://img.shields.io/badge/Next.js-14+-black)
-![Supabase](https://img.shields.io/badge/Supabase-Auth-green)
-![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4+-38bdf8)
-
 ## ✨ Features
 
 - 🔐 **Email/Password Authentication** - Secure sign up and sign in
 - 🔑 **Google OAuth** - One-click sign in with Google
 - 🛡️ **Protected Routes** - Middleware-based route protection
 - 🔄 **Session Management** - Automatic session refresh and management
-- 🎨 **Beautiful UI** - Glassmorphism design with smooth animations
 - ⚡ **Server & Client Side** - Both SSR and CSR authentication support
 - 🪝 **Custom Hooks** - Reusable authentication hooks
 - 📱 **Responsive Design** - Works perfectly on all devices
@@ -116,89 +105,6 @@ supabase-auth/
 └── package.json
 ```
 
-## 🔧 Available Hooks
-
-### `useAuth()`
-Get current user and session information.
-
-```typescript
-const { user, session, loading, supabase } = useAuth()
-```
-
-### `useSignIn()`
-Handle email/password and OAuth sign in.
-
-```typescript
-const { signInWithEmail, signInWithGoogle, loading, error } = useSignIn()
-
-// Email sign in
-await signInWithEmail(email, password)
-
-// Google sign in
-await signInWithGoogle()
-```
-
-### `useSignUp()`
-Handle user registration.
-
-```typescript
-const { signUpWithEmail, loading, error } = useSignUp()
-
-await signUpWithEmail(email, password, { full_name: 'John Doe' })
-```
-
-### `useSignOut()`
-Handle user sign out.
-
-```typescript
-const { signOut, loading } = useSignOut()
-
-await signOut()
-```
-
-### `useResetPassword()`
-Handle password reset.
-
-```typescript
-const { resetPassword, updatePassword, loading, error } = useResetPassword()
-
-// Request password reset
-await resetPassword(email)
-
-// Update password
-await updatePassword(newPassword)
-```
-
-## 🎨 UI Components
-
-### Button
-```typescript
-<Button variant="primary" size="lg" isLoading={loading}>
-  Click Me
-</Button>
-```
-
-Variants: `primary`, `secondary`, `outline`, `ghost`
-Sizes: `sm`, `md`, `lg`
-
-### Input
-```typescript
-<Input
-  label="Email"
-  type="email"
-  placeholder="you@example.com"
-  icon={<EmailIcon />}
-  error={error}
-/>
-```
-
-### Card
-```typescript
-<Card hover>
-  <h2>Card Content</h2>
-</Card>
-```
-
 ## 🛡️ Authentication Flow
 
 ### Client-Side Authentication
@@ -257,22 +163,6 @@ Unauthenticated users are redirected to `/login`.
 2. Import your repository in [Vercel](https://vercel.com)
 3. Add environment variables in Vercel dashboard
 4. Deploy!
-
-### Update Supabase Redirect URLs
-
-After deployment, update your Supabase redirect URLs:
-
-1. Go to **Authentication** → **URL Configuration**
-2. Add your production URL to **Site URL**
-3. Add `https://your-domain.com/auth/callback` to **Redirect URLs**
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
